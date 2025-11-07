@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:lang="http://www.springframework.org/schema/lang"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/lang http://www.springframework.org/schema/lang/spring-lang.xsd">
+
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+	    <property name="location" value="/WEB-INF/red5-web.properties" />
+	</bean>
+
+	<bean id="web.context" class="org.red5.server.Context" autowire="byType" >
+<property name="scopeResolver" ref="red5.scopeResolver" />
+
+<property name="clientRegistry" ref="global.clientRegistry" />
+<property name="serviceInvoker" ref="global.serviceInvoker" />
+<property name="mappingStrategy" ref="global.mappingStrategy" />
+</bean>
+
+	<bean id="web.scope" class="org.red5.server.scope.WebScope">
+		<property name="server" ref="red5.server" />
+		<property name="parent" ref="global.scope" />
+		<property name="context" ref="web.context" />
+		<property name="handler" ref="web.handler" />
+		<property name="contextPath" value="${webapp.contextPath}" />
+		
+		<property name="virtualHosts" value="${webapp.virtualHosts}" />
+	</bean>
+
+ <bean id="web.handler" class="com.smallworlds.SwdsCore" />
+	<bean id="ds.service" class="com.smallworlds.swds.ds"/>
+	<bean id="filter.service" class="com.smallworlds.swds.filter"/>
+	<bean id="avatar.service" class="com.smallworlds.swds.avatar"/>
+
+ <bean id="space.service" class="com.smallworlds.swds.space"/>
+	<bean id="space.fav.service" class="com.smallworlds.swds.space"/>
+  <bean id="message.service" class="com.smallworlds.swds.message"/>
+	<bean id="ls.service" class="com.smallworlds.swds.ls"/>
+			
+	<bean id="channel.service" class="com.smallworlds.swds.channel"/>
+	<bean id="item.service" class="com.smallworlds.swds.item"/>
+	<bean id="item.inventory.service" class="com.smallworlds.swds.item"/>
+	<bean id="xp.type.service" class="com.smallworlds.swds.xp"/>
+
+		<bean id="interstitial.service" class="com.smallworlds.swds.interstitial"/>
+		<bean id="conversation.service" class="com.smallworlds.swds.conversation"/>
+	<bean id="friend.service" class="com.smallworlds.swds.friend"/>
+		<bean id="spaceevent.service" class="com.smallworlds.swds.space"/>
+		<bean id="analytics.loadtime.service" class="com.smallworlds.swds.analytics"/>
+	<bean id="content.promotion.service" class="com.smallworlds.swds.content"/>
+
+ <bean id="cp.rank.service" class="com.smallworlds.swds.cp"/>
+		<bean id="subscription.service" class="com.smallworlds.swds.subscription"/>
+	<bean id="communication.brag.service" class="com.smallworlds.swds.communication"/>
+<bean id="catalog.entry.service" class="com.smallworlds.swds.catalog.entry"/>
+	<bean id="catalog_category.service" class="com.smallworlds.swds.catalog.category"/>
+		<bean id="catalog.category.service" class="com.smallworlds.swds.catalog.category"/>
+	<bean id="catalog_entry.service" class="com.smallworlds.swds.catalog.entry"/>
+	<bean id="spintowin.service" class="com.smallworlds.swds.s2w"/>
+	<bean id="user.balance.service" class="com.smallworlds.swds.user.balance"/>
+	<bean id="model.search.service" class="com.smallworlds.swds.model"/>
+<bean id="outfit.service" class="com.smallworlds.swds.outfit"/>
+	<bean id="widget.content.service" class="com.smallworlds.swds.widget"/> 
+	<bean id="kontagent.service" class="com.smallworlds.swds.ds"/>
+
+		<!--
+	<bean id="avatar.profile.datatext.service" class="com.smallworlds.swds.avatar"/>
+	<bean id="avatar.profile.datafield.service" class="com.smallworlds.swds.avatar"/>
+	<bean id="avatar.profile.core.service" class="com.smallworlds.swds.interstitial"/>
+	
+	<bean id="pet.service" class="com.smallworlds.swds.pet"/> -->
+</beans>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+	    <property name="location" value="/WEB-INF/red5-web.properties" />
+	</bean>
+
+	<bean id="web.context" class="org.red5.server.Context" autowire="byType" />
+
+	<bean id="web.scope" class="org.red5.server.scope.WebScope">
+		<property name="server" ref="red5.server" />
+		<property name="parent" ref="global.scope" />
+		<property name="context" ref="web.context" />
+		<property name="handler" ref="web.handler" />
+		<property name="contextPath" value="${webapp.contextPath}" />
+		<property name="virtualHosts" value="${webapp.virtualHosts}" />
+	</bean>
+
+ <bean id="web.handler" class="com.smallworlds.SmiCore"/>
+		<!-- <bean id="chat.service" class="org.red5.server.plugin.examples.swms.HandlerChat"/> 
+	<bean id="actionService.service" class="org.red5.server.plugin.examples.swms.ActionHandler"/> -->
+ <bean id="user.auth.service" class="com.smallworlds.service.user.auth"/>
+ <bean id="admin.catalog.service" class="com.smallworlds.service.catalog.core"/>
+ <bean id="admin.catalog.category.service" class="com.smallworlds.service.catalog.category"/>
+ <bean id="admin.catalog_category.service" class="com.smallworlds.service.entity.catalog.category"/>
+ <bean id="admin.currency.service" class="com.smallworlds.service.currency"/>
+
+ <bean id="admin.conditionrule.service" class="com.smallworlds.service.conditionrule"/>
+ <bean id="country.service" class="com.smallworlds.service.store.country"/>
+ <bean id="admin.user.service" class="com.smallworlds.service.user.user"/>
+ <bean id="admin.game.service" class="com.smallworlds.service.game.core"/>
+ <bean id="admin.game.genre.service" class="com.smallworlds.service.game.genre"/>
+ <bean id="admin.game.integration.service" class="com.smallworlds.service.game.integration"/>
+
+ <bean id="admin.infraction.action.service" class="com.smallworlds.service.infraction.action"/>
+ <bean id="admin.infraction.type.service" class="com.smallworlds.service.infraction.type"/>
+ <bean id="admin.infraction.step.service" class="com.smallworlds.service.infraction.step"/>
+ <bean id="admin.interstitial.group.service" class="com.smallworlds.service.content.interstitial"/>
+  <bean id="admin.content.scheduling.service" class="com.smallworlds.service.content.scheduling"/>
+
+ <bean id="admin.user.secretquestion.service" class="com.smallworlds.service.user.user"/>
+
+ <bean id="admin.paymentmethod.service" class="com.smallworlds.service.store.paymentmethod"/>
+ <bean id="admin.mission.graph.service" class="com.smallworlds.service.mission.graph"/>
+ <bean id="admin.model.service" class="com.smallworlds.service.entity.ModelService"/>
+ <bean id="admin.transaction.stats.types.service" class="com.smallworlds.service.transaction.stats"/>
+ <bean id="admin.user.groups.service" class="com.smallworlds.service.user.groups"/>
+  <bean id="admin.abusereport.service" class="com.smallworlds.service.moderation.abusereport.core"/>
+ <bean id="avatarstats.service" class="com.smallworlds.service.entity.avatar.stats"/>
+
+ <bean id="xp.typ.service" class="com.smallworlds.service.entity.avatar.xp.type"/>
+	<!-- <bean id="filter.service" class="org.red5.server.plugin.examples.swms.swds.filter"/> --> 
+
+
+</beans>

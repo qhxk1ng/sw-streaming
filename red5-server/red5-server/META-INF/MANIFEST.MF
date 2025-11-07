@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Build-Java: Java 1.8.0_222
+Build-Number: 
+Build-OS: Linux 4.15.0-58-generic
+Class-Path: lib/slf4j-api-1.7.28.jar lib/logback-classic-1.2.3.jar lib
+ /logback-core-1.2.3.jar lib/red5-server-common-1.2.2.jar
+Build-Jdk-Spec: 1.8
+Created-By: Maven Archiver 3.4.0
+Main-Class: Version
+
