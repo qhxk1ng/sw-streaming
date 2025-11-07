@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".logos/github-banner-photo-style.svg" alt="SmallWorlds Forever" width="800">
+</p>
+
 # SmallWorlds Server - Development Environment Setup
 
 This repository contains the SmallWorlds multiplayer game server built with Red5 Media Server, Spring Boot, and integrates with Laravel/AMFPHP functionality.
@@ -39,7 +43,7 @@ This repository contains the SmallWorlds multiplayer game server built with Red5
 3. **Red5 Media Server 1.2.3**
    ```bash
    # Download from: https://github.com/Red5/red5-server/releases/tag/v1.2.3
-   # Extract to ~/SmallWorlds/boarhat_swms/red5-server
+   # Extract to ~/SmallWorlds/red5-server
    ```
 
 4. **MySQL/MariaDB Database**
@@ -112,7 +116,7 @@ Set up your Java environment:
 ```bash
 # Add to ~/.bash_profile or ~/.zshrc
 export JAVA_HOME=/opt/homebrew/opt/openjdk@23/bin/java  # macOS with Homebrew
-export RED5_HOME=~/SmallWorlds/boarhat_swms/red5-server
+export RED5_HOME=~/SmallWorlds/red5-server
 export PATH=$JAVA_HOME:$RED5_HOME:$PATH
 ```
 
@@ -190,10 +194,10 @@ cd server
 mvn clean package
 
 # 3. Copy plugin to Red5
-cp target/swms-server-0.7.jar ~/SmallWorlds/boarhat_swms/red5-server/plugins/
+cp target/swms-server-0.7.jar ~/SmallWorlds/red5-server/plugins/
 
 # 4. Start Red5 server
-cd ~/SmallWorlds/boarhat_swms/red5-server
+cd ~/SmallWorlds/red5-server
 ./red5.sh start
 ```
 
@@ -209,7 +213,7 @@ cd ~/SmallWorlds/boarhat_swms/red5-server
 
 2. **Start Red5 Server:**
    ```bash
-   cd ~/SmallWorlds/boarhat_swms/red5-server
+   cd ~/SmallWorlds/red5-server
    ./red5.sh start
    ```
 
@@ -223,7 +227,7 @@ cd ~/SmallWorlds/boarhat_swms/red5-server
 1. **Create Production .env file:**
    ```bash
    # Copy and modify .env file for production
-   cp ~/SmallWorlds/boarhat_swms/red5-server/.env ~/SmallWorlds/boarhat_swms/red5-server/.env.prod
+   cp ~/SmallWorlds/red5-server/.env ~/SmallWorlds/red5-server/.env.prod
    # Edit .env.prod with production values
    ```
 
@@ -296,25 +300,25 @@ brew services list | grep mariadb  # macOS
 sudo systemctl status mariadb      # Linux
 
 # Verify .env file exists and has correct permissions
-ls -la ~/SmallWorlds/boarhat_swms/red5-server/.env
+ls -la ~/SmallWorlds/red5-server/.env
 
 # Test connection manually (use values from your .env file)
 mysql -u your_db_user -p -h your_db_host -P your_db_port api
 
 # Check Red5 logs for connection errors
-tail -f ~/SmallWorlds/boarhat_swms/red5-server/log/red5.log
+tail -f ~/SmallWorlds/red5-server/log/red5.log
 ```
 
 **2. Red5 Plugin Not Loading**
 ```bash
 # Check Red5 logs
-tail -f ~/SmallWorlds/boarhat_swms/red5-server/log/red5.log
+tail -f ~/SmallWorlds/red5-server/log/red5.log
 
 # Verify plugin deployment
-ls -la ~/SmallWorlds/boarhat_swms/red5-server/plugins/
+ls -la ~/SmallWorlds/red5-server/plugins/
 
 # Check if swms-server-0.7.jar exists
-file ~/SmallWorlds/boarhat_swms/red5-server/plugins/swms-server-0.7.jar
+file ~/SmallWorlds/red5-server/plugins/swms-server-0.7.jar
 ```
 
 **3. Java Version Issues**
@@ -388,10 +392,10 @@ java -jar -Dlogging.level.com.smallworlds=DEBUG target/smallworlds-integrated-1.
 ### Environment File Security
 ```bash
 # Set secure permissions on .env file
-chmod 600 ~/SmallWorlds/boarhat_swms/red5-server/.env
+chmod 600 ~/SmallWorlds/red5-server/.env
 
 # Verify permissions
-ls -la ~/SmallWorlds/boarhat_swms/red5-server/.env
+ls -la ~/SmallWorlds/red5-server/.env
 # Should show: -rw------- (600)
 ```
 
