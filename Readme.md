@@ -80,7 +80,7 @@ echo ".env.*" >> .gitignore
 
 ### 2. Environment Configuration
 
-Create a `.env` file in the Red5 server directory (`~/SmallWorlds/boarhat_swms/red5-server/.env`):
+Create a `.env` file in the Red5 server directory (`~/SmallWorlds/red5-server/.env`):
 
 ```bash
 # Server Configuration
