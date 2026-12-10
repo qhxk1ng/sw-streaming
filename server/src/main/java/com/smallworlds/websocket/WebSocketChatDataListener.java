@@ -76,42 +76,36 @@ public class WebSocketChatDataListener extends WebSocketDataListener {
         // do a quick hacky json check
         if (msg.indexOf('{') != -1 && msg.indexOf(':') != -1) {
             log.info("JSON encoded text message");
-            // channelName == roomid in most cases
             try {
                 JsonObject obj = JsonParser.parseString(msg).getAsJsonObject();
-                log.debug("Parsed - keys: {}\ncontent: {}", obj.keySet(), obj);
-                // content: is encrypted --- decrypt it
+                String targetRoomPath = obj.has("path") ? obj.get("path").getAsString() : path;
                 if (obj.has("content")) {
                     String content = obj.get("content").getAsString();
                     String decryptedContent = decrypt(content);
-                    if (decryptedContent == null) {
-                        log.warn("Failed to decrypt content for message: {}", content);
-                        // keep original content string to avoid losing data
-                    } else {
-                        // try to parse decrypted content as JSON, otherwise keep as string
+                    if (decryptedContent != null) {
                         try {
                             JsonElement parsedContent = JsonParser.parseString(decryptedContent);
                             obj.add("content", parsedContent);
                         } catch (Exception pe) {
-                            // not JSON, store as string
                             obj.addProperty("content", decryptedContent);
                         }
                     }
-                    // allow WebSocketMethods to handle message using parsed content if it wants to
-                    if (WebSocketMethods.handleMessage(obj.getAsJsonObject("content"), message.getConnection(), obj)) {
+                    if (obj.get("content").isJsonObject()) {
+                        JsonObject contentObj = obj.getAsJsonObject("content");
+                        if (WebSocketMethods.handleMessage(contentObj, message.getConnection(), obj)) {
+                            return;
+                        }
+                        if (!contentObj.has("path")) {
+                            contentObj.addProperty("path", targetRoomPath);
+                        }
+                        String encryptedPayload = com.smallworlds.util.crypto.AES.encrypt(contentObj.toString());
+                        sendToAll(path, encryptedPayload != null ? encryptedPayload : contentObj.toString());
                         return;
                     }
                 }
 
-                log.info("Parsed JSON: {}", obj);
-
-
-                msg = obj.toString();
-
-                // send to all websocket connections matching this connections path
-                sendToAll(path, msg);
-                // send to the shared object matching this connections path
-                router.route(path, msg);
+                String outPayload = com.smallworlds.util.crypto.AES.encrypt(obj.toString());
+                sendToAll(path, outPayload != null ? outPayload : obj.toString());
             } catch (Exception e) {
                 log.warn("Exception parsing JSON", e);
             }
@@ -163,6 +157,10 @@ public class WebSocketChatDataListener extends WebSocketDataListener {
         } else {
             log.trace("Path did not match for message {} != {}", path, conn.getPath());
         }
+    }
+
+    public static int getConnectionCount() {
+        return connections.size();
     }
 
     public void setRouter(Router router) {
